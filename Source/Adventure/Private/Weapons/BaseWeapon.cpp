@@ -6,6 +6,8 @@
 
 ABaseWeapon::ABaseWeapon()
 {
+    PrimaryActorTick.bCanEverTick = true;
+    PrimaryActorTick.bStartWithTickEnabled = true;
 }
 void ABaseWeapon::BeginPlay()
 {
