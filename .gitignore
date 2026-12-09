@@ -1,39 +1,14 @@
-# Unreal Engine
-
 Binaries/
-Build/
 DerivedDataCache/
 Intermediate/
 Saved/
-
-# Visual Studio
-.vs/
 .vscode/
-*.sln
+.vs/
 *.VC.db
-*.VC.opendb
+*.opensdf
+*.opendb
+*.sdf
+*.sln
 *.suo
-*.user
-
-# Rider
-.idea/
-
-# Logs
-*.log
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Ignore all Unreal Content
-Content/*
-
-# Keep portfolio content
-!Content/Animations/
-!Content/UI/
-!Content/Blueprints/
-
-# Keep files inside these folders
-!Content/Animations/**
-!Content/UI/**
-!Content/Blueprints/**.vsconfig
+*.xcodeproj
+*.xcworkspace

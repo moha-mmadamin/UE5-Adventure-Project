@@ -22,8 +22,8 @@ void ABaseWeapon::SpawnParticle() const
 {
 	if (!FireEffect) return;
 	
-	const FVector Location = ItemMesh->GetSocketLocation(FName("Barrel"));
-    const FRotator Rotation = ItemMesh->GetSocketRotation(FName("Barrel"));
+	const FVector Location = ItemMesh->GetSocketLocation(FName("MuzzleFlash"));
+    const FRotator Rotation = ItemMesh->GetSocketRotation(FName("MuzzleFlash"));
 
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), FireEffect, Location, Rotation);
 }
@@ -133,16 +133,16 @@ bool ABaseWeapon::Fire()
 
     const FVector ImpactPoint = ShotHit.bBlockingHit ? ShotHit.ImpactPoint : ShotEnd;
 
-	//DrawDebugLine(
-	//	GetWorld(),
-	//	BarrelLocation,
-    //    ImpactPoint,
-	//	FColor::Red,
-	//	false,
-	//	2.f,
-	//	0,
-	//	2.f
-	//);
+	DrawDebugLine(
+		GetWorld(),
+		BarrelLocation,
+        ImpactPoint,
+		FColor::Red,
+		false,
+		2.f,
+		0,
+		2.f
+	);
 
     ApplyDamage(ShotHit);
     SpawnBlood(ShotHit);
@@ -196,16 +196,16 @@ void ABaseWeapon::GetCameraTrace(FHitResult& OutHit) const
     const FVector DebugEnd = OutHit.bBlockingHit ? OutHit.ImpactPoint : TraceEnd;
 
 
-    //DrawDebugLine(
-    //    GetWorld(),
-    //    CameraLocation,
-    //    DebugEnd,
-    //    FColor::Green,
-    //    false,
-    //    2.f,
-    //    0,
-    //    1.f
-    //);
+    DrawDebugLine(
+        GetWorld(),
+        CameraLocation,
+        DebugEnd,
+        FColor::Green,
+        false,
+        2.f,
+        0,
+        1.f
+    );
 }
 void ABaseWeapon::ReloadAmmo()
 {
